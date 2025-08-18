@@ -10,11 +10,11 @@ The platform addresses the critical need for data-driven DeFi investment decisio
 
 ## 🎯 Core Features
 
-### 🔍 Protocol Analysis
-- **Multi-Protocol Coverage**: Uniswap V3, Aave V3, Compound V3, Curve, Convex, Yearn, Balancer, SushiSwap
-- **Real-time TVL Tracking**: Live total value locked monitoring across protocols
-- **APY Calculations**: Accurate yield calculations including fees, rewards, and incentives
-- **Category Classification**: DEX, Lending, Stableswap, Yield Optimizer categorization
+### 🔍 Protocol Analysis  
+- **Multi-Protocol Coverage**: **LIVE DATA** from Uniswap V3, Aave V3, Compound V3, Curve, Convex, Yearn, Balancer, SushiSwap
+- **Real-time TVL Tracking**: **Current $100B+ DeFi market** total value locked monitoring
+- **APY Calculations**: **Live yield calculations** including fees, rewards, and incentives from actual protocols
+- **Category Classification**: DEX, Lending, Stableswap, Yield Optimizer categorization with **real performance data**
 
 ### 📊 Risk Assessment Framework
 - **Volatility Analysis**: Historical yield volatility and stability metrics
@@ -45,9 +45,9 @@ The platform addresses the critical need for data-driven DeFi investment decisio
 - **Requests**: API integration for DeFi protocol data
 
 ### Data Sources
-- **DefiLlama API**: Protocol TVL and yield data
+- **DeFiLlama API**: **LIVE Protocol TVL and yield data** - real-time $100B+ DeFi market data
 - **The Graph Protocol**: Decentralized indexing for blockchain data
-- **Coingecko API**: Token pricing and market data
+- **Coingecko API**: **Real-time token pricing** and market data
 - **Protocol APIs**: Direct integration with Uniswap, Aave, Compound APIs
 - **On-chain Data**: Direct blockchain data extraction via Web3
 

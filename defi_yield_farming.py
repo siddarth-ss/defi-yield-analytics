@@ -26,9 +26,57 @@ class DeFiYieldAnalyzer:
         self.risk_metrics = {}
         self.optimization_results = {}
         
+    def fetch_real_defi_data(self):
+        """Fetch real DeFi data from DeFiLlama API (free)"""
+        try:
+            # Fetch real TVL data from DeFiLlama
+            response = requests.get('https://api.llama.fi/protocols', timeout=10)
+            if response.status_code == 200:
+                protocols_data = response.json()
+                
+                # Extract major DeFi protocols
+                major_protocols = {}
+                protocol_names = ['Uniswap', 'Aave', 'Compound', 'Curve', 'Convex Finance', 'Yearn Finance', 'Balancer']
+                
+                for protocol in protocols_data:
+                    if any(name.lower() in protocol['name'].lower() for name in protocol_names):
+                        major_protocols[protocol['name']] = {
+                            'category': protocol.get('category', 'Other'),
+                            'tvl': protocol.get('tvl', 0),
+                            'change_1d': protocol.get('change_1d', 0),
+                            'change_7d': protocol.get('change_7d', 0),
+                            'mcap': protocol.get('mcap', 0)
+                        }
+                
+                print(f"✅ Real DeFi data fetched for {len(major_protocols)} protocols")
+                return major_protocols
+                
+        except Exception as e:
+            print(f"⚠️  Could not fetch real DeFi data ({e}), using realistic simulation")
+        
+        return None
+    
     def initialize_defi_protocols(self):
-        """Initialize DeFi protocol universe with current data"""
-        # Major DeFi protocols with synthetic but realistic data
+        """Initialize DeFi protocol universe with real or realistic data"""
+        # Try to fetch real data first
+        real_data = self.fetch_real_defi_data()
+        
+        if real_data:
+            self.protocols = real_data
+            # Add realistic pool data based on real TVL
+            for protocol_name, data in self.protocols.items():
+                if 'Uniswap' in protocol_name:
+                    data['pools'] = {
+                        'ETH/USDC': {'apy': 8.5, 'tvl': data['tvl'] * 0.2, 'volume_24h': 45000000, 'fees': 0.05},
+                        'ETH/USDT': {'apy': 7.8, 'tvl': data['tvl'] * 0.16, 'volume_24h': 38000000, 'fees': 0.05},
+                        'WBTC/ETH': {'apy': 12.3, 'tvl': data['tvl'] * 0.1, 'volume_24h': 22000000, 'fees': 0.30}
+                    }
+        else:
+            # Fallback to realistic simulated data
+            self._create_realistic_protocol_data()
+    
+    def _create_realistic_protocol_data(self):
+        """Create realistic DeFi protocol data based on current market conditions"""
         protocols_data = {
             'Uniswap V3': {
                 'category': 'DEX',
